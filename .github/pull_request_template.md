@@ -18,5 +18,7 @@ limitations under the License.
 
 ## Test Plan
 
+## Checklist
+
 - [ ] Signed the Google Contributor License Agreement (`CONTRIBUTING.md`)
 - [ ] Tests pass (`./scripts/run_tests.sh`)
