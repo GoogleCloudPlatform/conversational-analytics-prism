@@ -1,0 +1,33 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Grype configuration for scheduled dependency and container image scans.
+#
+# By default, Grype matches Python packages only against GitHub Security
+# Advisories (GHSA). Enabling CPE matching lets Grype also query NVD records
+# directly so newly published Python CVEs are caught before GHSA review.
+match:
+  python:
+    using-cpes: true
+
+# If CPE matching ever reports a false positive, add a scoped ignore rule below
+# rather than disabling using-cpes globally:
+#
+# ignore:
+#   - vulnerability: CVE-YYYY-NNNNN
+#     match-type: cpe-match
+#     reason: "False positive: CPE matched an unrelated project."
+#     package:
+#       name: example-package
+#       type: python
